@@ -606,7 +606,7 @@ main>section.neon::before,main>section.neon+section::before{display:none}
 #c-guests::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:4px solid var(--ink);cursor:pointer}
 .cticks{position:relative;height:16px;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .cticks span{position:absolute;transform:translateX(-50%)}
-.cticks span:nth-child(1){left:0;transform:none}.cticks span:nth-child(2){left:35.7%}.cticks span:nth-child(3){left:46.4%}.cticks span:nth-child(4){right:0;transform:none}
+.cticks span:nth-child(1){left:0;transform:none}.cticks span:nth-child(2){right:0;transform:none}
 .ccheck{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--text)}
 .ccheck input{width:20px;height:20px;accent-color:var(--accent);margin:0}
 .calc-out{padding:clamp(20px,3vw,34px);background:color-mix(in srgb,#000 35%,transparent);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
@@ -736,7 +736,7 @@ main>section.neon::before,main>section.neon+section::before{display:none}
           </div>
         </article>
       </div>
-      <p class="note">Ceny „od” dotyczą przyjęć do 119 gości. Sprawdźcie orientacyjną cenę dla Waszego wesela:</p>
+      <p class="note">Ostateczna cena zależy od liczby gości. Sprawdźcie orientacyjną cenę dla Waszego wesela:</p>
       <div class="calc" id="kalkulator">
         <div class="calc-in">
           <p class="eyebrow">Kalkulator</p>
@@ -752,7 +752,7 @@ main>section.neon::before,main>section.neon+section::before{display:none}
           <div class="cf">
             <label class="lbl" for="c-guests">Liczba gości: <b id="c-gval">100</b></label>
             <input type="range" id="c-guests" min="20" max="300" step="1" value="100">
-            <div class="cticks"><span>20</span><span>120</span><span>150</span><span>300</span></div>
+            <div class="cticks"><span>20</span><span>300</span></div>
           </div>
           <label class="ccheck" for="c-tower"><input type="checkbox" id="c-tower"><span>Wieża prosecco</span></label>
         </div>
@@ -1178,7 +1178,7 @@ function fmt(n){return n.toLocaleString('pl-PL')}
 function calc(){var pk=document.querySelector('input[name="c-pkg"]:checked');var base=+pk.dataset.price,n=+g.value;
 var extra=n>=150?600:(n>=120?300:0);var tower=tw.checked?(n<=120?500:1000):0;var sum=base+extra+tower;
 gv.textContent=n;tot.textContent=fmt(sum);g.style.setProperty('--p',((n-g.min)/(g.max-g.min)*100)+'%');
-var rows=[['Pakiet '+pk.value,base]];if(extra)rows.push(['Dopłata za '+(n>=150?'150+':'120–149')+' gości',extra]);if(tower)rows.push(['Wieża prosecco',tower]);
+var rows=[['Pakiet '+pk.value+' · '+n+' gości',base+extra]];if(tower)rows.push(['Wieża prosecco',tower]);
 br.innerHTML=rows.map(function(r){return '<li><span>'+r[0]+'</span><b>'+fmt(r[1])+' zł</b></li>'}).join('');
 return {pk:pk.value,n:n,tower:!!tower,sum:sum};}
 [g,tw].concat([].slice.call(document.querySelectorAll('input[name="c-pkg"]'))).forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
