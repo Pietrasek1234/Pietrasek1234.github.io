@@ -1176,7 +1176,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')t.checked=fa
 var tw=document.getElementById('c-tower'),gv=document.getElementById('c-gval'),tot=document.getElementById('c-total'),br=document.getElementById('c-break');
 function fmt(n){return n.toLocaleString('pl-PL')}
 function calc(){var pk=document.querySelector('input[name="c-pkg"]:checked');var base=+pk.dataset.price,n=+g.value;
-var extra=n>=150?600:(n>=120?300:0);var tower=tw.checked?(n<=120?500:1000):0;var sum=base+extra+tower;
+var extra=n>170?1000:(n>=150?600:(n>=120?300:0));var tower=tw.checked?(n<=120?500:1000):0;var sum=base+extra+tower;
 gv.textContent=n;tot.textContent=fmt(sum);g.style.setProperty('--p',((n-g.min)/(g.max-g.min)*100)+'%');
 var rows=[['Pakiet '+pk.value+' · '+n+' gości',base+extra]];if(tower)rows.push(['Wieża prosecco',tower]);
 br.innerHTML=rows.map(function(r){return '<li><span>'+r[0]+'</span><b>'+fmt(r[1])+' zł</b></li>'}).join('');
