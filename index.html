@@ -1126,10 +1126,16 @@ main>section.neon::before,main>section.neon+section::before{display:none}
     data._subject='Zapytanie ze strony: '+data['Rodzaj wydarzenia']+' '+data['Data']+' ('+data['Liczba gości']+' gości)';
     data._template='table';data._captcha='false';data._replyto=data.email;
     send.disabled=true;send.textContent='Wysyłam…';
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},15000);
+    fetch(ENDPOINT,{method:'POST',signal:ac?ac.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);})})
       .then(function(){form.reset();status.className='status ok';status.textContent='Dziękujemy! Zapytanie wysłane. Odezwiemy się z dostępnością terminu.';})
-      .catch(function(){status.className='status err';status.textContent='Nie udało się wysłać formularza. Napiszcie bezpośrednio na kontakt@limonte.pl.';})
+      .catch(function(){
+        var body=Object.keys(data).filter(function(k){return k.charAt(0)!=='_'}).map(function(k){return k+': '+data[k]}).join('\n');
+        var href='mailto:kontakt@limonte.pl?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body);
+        status.className='status err';status.innerHTML='Nie udało się wysłać formularza. <a href="'+href+'">Kliknijcie tutaj, aby wysłać zapytanie e-mailem</a> albo zadzwońcie: <a href="tel:+48661386978">661 386 978</a>.';
+      })
+      .finally(function(){clearTimeout(tm)})
       .finally(function(){send.disabled=false;send.textContent='Wyślij';});
   });
 })();
