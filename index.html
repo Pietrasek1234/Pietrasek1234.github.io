@@ -1133,7 +1133,7 @@ main>section.neon::before,main>section.neon+section::before{display:none}
       .catch(function(){
         var body=Object.keys(data).filter(function(k){return k.charAt(0)!=='_'}).map(function(k){return k+': '+data[k]}).join('\n');
         var href='mailto:kontakt@limonte.pl?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body);
-        status.className='status err';status.innerHTML='Nie udało się wysłać formularza. <a href="'+href+'">Kliknijcie tutaj, aby wysłać zapytanie e-mailem</a> albo zadzwońcie: <a href="tel:+48661386978">661 386 978</a>.';
+        status.className='status err';status.innerHTML='Serwer formularza odpowiada wolniej niż zwykle – zapytanie prawdopodobnie do nas dotarło. Jeśli chcecie mieć pewność, <a href="'+href+'">wyślijcie je też e-mailem</a> albo zadzwońcie: <a href="tel:+48661386978">661 386 978</a>.';
       })
       .finally(function(){clearTimeout(tm)})
       .finally(function(){send.disabled=false;send.textContent='Wyślij';});
