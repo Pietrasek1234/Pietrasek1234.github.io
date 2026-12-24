@@ -619,6 +619,7 @@ main>section.neon::before,main>section.neon+section::before{display:none}
 .cnote{font-size:.78rem;color:var(--muted);line-height:1.4}
 @media (max-width:760px){.calc{grid-template-columns:1fr}.calc-out{border-left:0;border-top:1px solid var(--line)}}
 .ft-links{display:grid;gap:6px;margin-top:14px}.ft-links a,.ft-more a{color:var(--muted);font-size:14px;text-decoration:none}.ft-links a:hover,.ft-more a:hover{color:var(--accent)}.ft-more{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:18px;padding-bottom:6px}
+.feat-wide{grid-column:1/-1;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}.feat-wide h3{color:var(--accent)}
 </style>
 
 <canvas id="bubbles" aria-hidden="true"></canvas>
@@ -691,6 +692,7 @@ main>section.neon::before,main>section.neon+section::before{display:none}
         <div class="feat"><i></i><h3>Obsługa barmańska do 01:00</h3><p>Z możliwością przedłużenia.</p></div>
         <div class="feat"><i></i><h3>Pełne zaplecze barowe</h3><p>Alkohol, szkło, lód i suchy lód, owoce, dekoracje.</p></div>
         <div class="feat"><i></i><h3>Mocktaile i lemoniady</h3><p>Dla gości, którzy wybierają wersję bez alkoholu.</p></div>
+        <div class="feat feat-wide"><i></i><h3>Bez limitu koktajli</h3><p>Goście zamawiają tyle koktajli, ile chcą, przez cały czas pracy baru. Nie ma limitu na osobę ani na cały wieczór.</p></div>
       </div>
     </div>
   </section>
@@ -1184,7 +1186,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')t.checked=fa
 var tw=document.getElementById('c-tower'),gv=document.getElementById('c-gval'),tot=document.getElementById('c-total'),br=document.getElementById('c-break');
 function fmt(n){return n.toLocaleString('pl-PL')}
 function calc(){var pk=document.querySelector('input[name="c-pkg"]:checked');var base=+pk.dataset.price,n=+g.value;
-var extra=n>170?1000:(n>=150?600:(n>=120?300:0));var tower=tw.checked?(n<=120?500:1000):0;var sum=base+extra+tower;
+var extra=n>=170?1000:(n>=150?600:(n>=120?300:0));var tower=tw.checked?(n<=120?500:1000):0;var sum=base+extra+tower;
 gv.textContent=n;tot.textContent=fmt(sum);g.style.setProperty('--p',((n-g.min)/(g.max-g.min)*100)+'%');
 var rows=[['Pakiet '+pk.value+' · '+n+' gości',base+extra]];if(tower)rows.push(['Wieża prosecco',tower]);
 br.innerHTML=rows.map(function(r){return '<li><span>'+r[0]+'</span><b>'+fmt(r[1])+' zł</b></li>'}).join('');
