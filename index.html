@@ -182,6 +182,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pkg.a{--a:var(--lav);--b:var(--lav-2)}
 .pkg.l{--a:var(--lime);--b:var(--citrus);border-color:color-mix(in srgb,var(--lime) 45%,var(--line));box-shadow:0 30px 80px -40px color-mix(in srgb,var(--lime) 60%,transparent)}
 .pkg .flag{position:absolute;top:18px;right:18px;background:var(--ink);color:var(--accent);font-weight:800;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;padding:.45em .9em;border-radius:999px}
+.pkg.l{box-shadow:none}
+.pkg.a{border-color:color-mix(in srgb,var(--lav) 55%,var(--line));box-shadow:0 30px 80px -36px color-mix(in srgb,var(--lav) 70%,transparent)}
+@media(min-width:900px){.pkg.a{scale:1.05;z-index:2}}
+.pkg.a{border:2px solid var(--lav);box-shadow:0 0 0 6px color-mix(in srgb,var(--lav) 14%,transparent),0 40px 100px -30px color-mix(in srgb,var(--lav) 85%,transparent)}
+.pkg.a .btn{background:linear-gradient(120deg,var(--lav),var(--lav-2));color:#14110f;border-color:transparent}
+.pkg.a .btn:hover{color:#14110f;filter:brightness(1.08)}
+.pkg .flag-a{background:var(--ink);color:#fff;box-shadow:0 0 0 2px color-mix(in srgb,#fff 35%,transparent)}
+.pkg .flag-a{color:var(--lav)}
+.pkg li.hl{font-weight:700;flex-wrap:wrap}
+.pkg li.hl::before{content:"★"}
+.pkg li.hl em{font-style:normal;font-weight:400;color:var(--muted);flex-basis:100%;padding-left:24px;margin-top:-6px;font-size:.88rem}
+.up-hint{display:grid;gap:2px;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--lav) 60%,transparent);border-radius:14px;text-decoration:none;font-size:.88rem;color:var(--muted)}
+.up-hint b{color:var(--lav)}
+.up-hint .up-q{font-size:.66rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
 .note{margin-top:18px;color:var(--muted);font-size:.9rem}
 @media (max-width:900px){.packages{grid-template-columns:1fr}}
 
@@ -712,17 +726,19 @@ main>section.neon::before,main>section.neon+section::before{display:none}
             <div class="price"><small>od</small><b>2500</b><span>zł</span></div>
             <div class="count"><b>8</b><span>koktajli<br>klasycznych</span></div>
             <ul><li class="base">8 koktajli klasycznych</li><li>Koktajle w wersji bezalkoholowej</li><li>Lemoniady</li></ul>
+            <a class="up-hint" href="#karty" data-pkg="Autorski" data-karta="autorskie"><span class="up-q">Coś więcej?</span><span>Zaskoczcie gości 8 autorskimi koktajlami i własnym koktajlem Pary Młodej.</span><b>Przejdźcie na Autorski →</b></a>
             <a class="btn" href="#karty" data-pkg="Klasyczny" data-karta="klasyki">Wybieram Klasyczny</a>
           </div>
         </article>
         <article class="pkg a">
-          <div class="band"><small>Pakiet 2</small><h3>Autorski</h3><p>Nasza rekomendacja. Nasze własne kompozycje.</p></div>
+          <span class="flag flag-a">Nasz wybór</span>
+          <div class="band"><small>Pakiet 2</small><h3>Autorski</h3><p>Koktajle, o których goście będą mówić.</p></div>
           <div class="body">
             <div class="price"><small>od</small><b>3500</b><span>zł</span></div>
             <div class="count"><b>16</b><span>koktajli</span></div>
             <div class="inc inc-k"><b>✓ Cały pakiet Klasyczny</b><span>8 koktajli klasycznych, mocktaile i lemoniady</span></div>
             <p class="plus-lbl">Dodatkowo:</p>
-            <ul><li>Karta autorska: 8 koktajli</li><li>Koktajl Pana / Pani Młodej</li></ul>
+            <ul><li class="hl">Koktajl Pana i Pani Młodej</li><li>Karta autorska: 8 koktajli</li></ul>
             <a class="btn" href="#karty" data-pkg="Autorski" data-karta="autorskie">Wybieram Autorski</a>
           </div>
         </article>
