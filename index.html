@@ -634,6 +634,8 @@ main>section.neon::before,main>section.neon+section::before{display:none}
 @media (max-width:760px){.calc{grid-template-columns:1fr}.calc-out{border-left:0;border-top:1px solid var(--line)}}
 .ft-links{display:grid;gap:6px;margin-top:14px}.ft-links a,.ft-more a{color:var(--muted);font-size:14px;text-decoration:none}.ft-links a:hover,.ft-more a:hover{color:var(--accent)}.ft-more{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:18px;padding-bottom:6px}
 .feat-wide{grid-column:1/-1;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}.feat-wide h3{color:var(--accent)}
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;padding:8px;border-radius:999px;background:rgba(20,17,15,.92);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(140%);transition:transform .35s ease}.mbar.on{transform:none}.mbar a{flex:1;text-align:center;padding:12px 10px;border-radius:999px;font-weight:800;font-size:.85rem;text-decoration:none;letter-spacing:.04em}.mb-tel{color:var(--text);border:1px solid var(--line)}.mb-cta{background:var(--accent);color:#14110f;text-transform:uppercase}}
 </style>
 
 <canvas id="bubbles" aria-hidden="true"></canvas>
@@ -1217,5 +1219,7 @@ var m=document.getElementById('f-msg');if(m&&!m.value)m.value='Wycena z kalkulat
 })();
 </script>
 
+<div class="mbar" id="mbar"><a class="mb-tel" href="tel:+48661386978" aria-label="Zadzwoń">📞 Zadzwoń</a><a class="mb-cta" href="#kontakt">Zapytaj o termin</a></div>
+<script>(function(){var b=document.getElementById('mbar'),f=document.getElementById('kontakt'),h=document.querySelector('.hero');if(!b||!f||!h||!('IntersectionObserver' in window))return;var heroV=true,formV=false;function u(){b.classList.toggle('on',!heroV&&!formV)}new IntersectionObserver(function(e){heroV=e[0].isIntersecting;u()}).observe(h);new IntersectionObserver(function(e){formV=e[0].isIntersecting;u()},{threshold:.15}).observe(f)})();</script>
 </body>
 </html>
